@@ -44,9 +44,6 @@ import com.simplemobiletools.gallery.pro.models.*
 import com.simplemobiletools.gallery.pro.svg.SvgSoftwareLayerSetter
 import com.squareup.picasso.Picasso
 import java.io.File
-import java.io.FileInputStream
-import java.nio.ByteBuffer
-import java.nio.channels.FileChannel
 import kotlin.collections.set
 import kotlin.math.max
 
@@ -130,37 +127,37 @@ fun Context.getSortedDirectories(source: ArrayList<Directory>): ArrayList<Direct
         var result = when {
             sorting and SORT_BY_NAME != 0 -> {
                 if (o1.sortValue.isEmpty()) {
-                    o1.sortValue = o1.name.toLowerCase()
+                    o1.sortValue = o1.name.lowercase()
                 }
 
                 if (o2.sortValue.isEmpty()) {
-                    o2.sortValue = o2.name.toLowerCase()
+                    o2.sortValue = o2.name.lowercase()
                 }
 
                 if (sorting and SORT_USE_NUMERIC_VALUE != 0) {
-                    AlphanumericComparator().compare(o1.sortValue.normalizeString().toLowerCase(), o2.sortValue.normalizeString().toLowerCase())
+                    AlphanumericComparator().compare(o1.sortValue.normalizeString().lowercase(), o2.sortValue.normalizeString().lowercase())
                 } else {
-                    o1.sortValue.normalizeString().toLowerCase().compareTo(o2.sortValue.normalizeString().toLowerCase())
+                    o1.sortValue.normalizeString().lowercase().compareTo(o2.sortValue.normalizeString().lowercase())
                 }
             }
 
             sorting and SORT_BY_PATH != 0 -> {
                 if (o1.sortValue.isEmpty()) {
-                    o1.sortValue = o1.path.toLowerCase()
+                    o1.sortValue = o1.path.lowercase()
                 }
 
                 if (o2.sortValue.isEmpty()) {
-                    o2.sortValue = o2.path.toLowerCase()
+                    o2.sortValue = o2.path.lowercase()
                 }
 
                 if (sorting and SORT_USE_NUMERIC_VALUE != 0) {
-                    AlphanumericComparator().compare(o1.sortValue.toLowerCase(), o2.sortValue.toLowerCase())
+                    AlphanumericComparator().compare(o1.sortValue.lowercase(), o2.sortValue.lowercase())
                 } else {
-                    o1.sortValue.toLowerCase().compareTo(o2.sortValue.toLowerCase())
+                    o1.sortValue.lowercase().compareTo(o2.sortValue.lowercase())
                 }
             }
 
-            sorting and SORT_BY_PATH != 0 -> AlphanumericComparator().compare(o1.sortValue.toLowerCase(), o2.sortValue.toLowerCase())
+            sorting and SORT_BY_PATH != 0 -> AlphanumericComparator().compare(o1.sortValue.lowercase(), o2.sortValue.lowercase())
             sorting and SORT_BY_SIZE != 0 -> (o1.sortValue.toLongOrNull() ?: 0).compareTo(o2.sortValue.toLongOrNull() ?: 0)
             sorting and SORT_BY_DATE_MODIFIED != 0 -> (o1.sortValue.toLongOrNull() ?: 0).compareTo(o2.sortValue.toLongOrNull() ?: 0)
             else -> (o1.sortValue.toLongOrNull() ?: 0).compareTo(o2.sortValue.toLongOrNull() ?: 0)
@@ -889,62 +886,6 @@ fun Context.updateWidgets() {
     }
 }
 
-// based on https://github.com/sannies/mp4parser/blob/master/examples/src/main/java/com/google/code/mp4parser/example/PrintStructure.java
-fun Context.parseFileChannel(path: String, fc: FileChannel, level: Int, start: Long, end: Long, callback: () -> Unit) {
-    val FILE_CHANNEL_CONTAINERS = arrayListOf("moov", "trak", "mdia", "minf", "udta", "stbl")
-    try {
-        var iteration = 0
-        var currEnd = end
-        fc.position(start)
-        if (currEnd <= 0) {
-            currEnd = start + fc.size()
-        }
-
-        while (currEnd - fc.position() > 8) {
-            // just a check to avoid deadloop at some videos
-            if (iteration++ > 50) {
-                return
-            }
-
-            val begin = fc.position()
-            val byteBuffer = ByteBuffer.allocate(8)
-            fc.read(byteBuffer)
-            byteBuffer.rewind()
-            val size = IsoTypeReader.readUInt32(byteBuffer)
-            val type = IsoTypeReader.read4cc(byteBuffer)
-            val newEnd = begin + size
-
-            if (type == "uuid") {
-                val fis = FileInputStream(File(path))
-                fis.skip(begin)
-
-                val sb = StringBuilder()
-                val buffer = ByteArray(1024)
-                while (sb.length < size) {
-                    val n = fis.read(buffer)
-                    if (n != -1) {
-                        sb.append(String(buffer, 0, n))
-                    } else {
-                        break
-                    }
-                }
-
-                val xmlString = sb.toString().toLowerCase()
-                if (xmlString.contains("gspherical:projectiontype>equirectangular") || xmlString.contains("gspherical:projectiontype=\"equirectangular\"")) {
-                    callback.invoke()
-                }
-                return
-            }
-
-            if (FILE_CHANNEL_CONTAINERS.contains(type)) {
-                parseFileChannel(path, fc, level + 1, begin + 8, newEnd, callback)
-            }
-
-            fc.position(newEnd)
-        }
-    } catch (ignored: Exception) {
-    }
-}
 
 fun Context.addPathToDB(path: String) {
     ensureBackgroundThread {

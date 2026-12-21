@@ -46,8 +46,8 @@ import com.simplemobiletools.gallery.pro.extensions.fixDateTaken
 import com.simplemobiletools.gallery.pro.extensions.openEditor
 import com.simplemobiletools.gallery.pro.helpers.*
 import com.simplemobiletools.gallery.pro.models.FilterItem
-import com.zomato.photofilters.FilterPack
-import com.zomato.photofilters.imageprocessors.Filter
+import com.simplemobiletools.gallery.pro.filters.Filter
+import com.simplemobiletools.gallery.pro.filters.FilterPack
 import java.io.*
 import kotlin.math.max
 
