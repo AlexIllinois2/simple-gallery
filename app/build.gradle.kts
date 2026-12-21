@@ -14,13 +14,6 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-configurations.configureEach {
-    resolutionStrategy.dependencySubstitution {
-        substitute(module("com.github.duolingo:rtl-viewpager:940f12724f"))
-            .using(module("com.github.duolingo:rtl-viewpager:v1.0.3"))
-    }
-}
-
 android {
     compileSdk = project.libs.versions.app.build.compileSDKVersion.get().toInt()
 
@@ -97,7 +90,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.simple.tools.commons)
+    implementation(project(":commons"))
     implementation(libs.android.image.cropper)
     implementation(libs.exif)
     implementation(libs.android.gif.drawable)

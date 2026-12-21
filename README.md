@@ -34,6 +34,7 @@
 - 依赖 `net.zetetic:android-database-sqlcipher:4.5.4`，并为其添加 ProGuard keep 规则。
 - 默认列数调整：主页文件夹 3 列、相册媒体 4 列。
 - "在主屏幕界面的最后一项显示回收站"默认开启；底栏默认勾选"移动"与"属性"。
+- **Simple-Commons 内联为仓库内 Gradle 模块 `commons/`**（上游提交 `b9e1a256d4`），`app` 通过 `implementation(project(":commons"))` 依赖，不再走 JitPack AAR；已适配 AGP 9 内置 Kotlin + Kotlin 2.x Compose 编译器插件（`org.jetbrains.kotlin.plugin.compose`），`SimpleListItem` 改为手写 Parcelable。
 
 ## 构建
 

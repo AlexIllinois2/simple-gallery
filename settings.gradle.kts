@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Simple-Gallery"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-include(":app")
+include(":app", ":commons")
 
 // TODO: This will be deprecated in future. Migrate to the newer `pluginManagement { includeBuild() }` mechanism instead of explicitly substituting dependency.
 /*includeBuild("../Simple-Commons") {
