@@ -198,7 +198,7 @@ object GalleryDbStore {
 
             var types = 0
             media.forEach { types = types or it.type }
-            val cover = media.minByOrNull { it.name.toLowerCase() }
+            val cover = media.minByOrNull { it.name.lowercase() }
             result[parent] = FolderAgg(
                 internalPath = parent,
                 name = folderName(dbPath, parent),

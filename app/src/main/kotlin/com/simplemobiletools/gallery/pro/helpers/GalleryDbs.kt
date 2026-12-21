@@ -16,7 +16,7 @@ import java.security.MessageDigest
 object GalleryDbs {
 
     fun dbKeyForPath(dbPath: String): String {
-        val digest = MessageDigest.getInstance("MD5").digest(dbPath.toLowerCase().toByteArray())
+        val digest = MessageDigest.getInstance("MD5").digest(dbPath.lowercase().toByteArray())
         return digest.joinToString("") { String.format("%02x", it) }
     }
 

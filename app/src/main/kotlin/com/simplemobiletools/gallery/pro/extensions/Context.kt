@@ -235,7 +235,7 @@ private val galleryDbMediaCacheLock = Any()
 
 fun Context.getGalleryDbDirectories(): ArrayList<Directory> {
     val directories = ArrayList<Directory>()
-    config.includedDBs.sortedBy { it.getFilenameFromPath().toLowerCase() }.forEach { dbPath ->
+    config.includedDBs.sortedBy { it.getFilenameFromPath().lowercase() }.forEach { dbPath ->
         try {
             if (!File(dbPath).exists()) {
                 return@forEach
@@ -260,7 +260,7 @@ fun Context.getGalleryDbDirectories(): ArrayList<Directory> {
 
 private fun Context.getGalleryDbSortValue(agg: GalleryDbStore.FolderAgg): String {
     return when {
-        config.directorySorting and SORT_BY_NAME != 0 -> agg.name.toLowerCase()
+        config.directorySorting and SORT_BY_NAME != 0 -> agg.name.lowercase()
         config.directorySorting and SORT_BY_SIZE != 0 -> agg.size.toString()
         config.directorySorting and SORT_BY_DATE_MODIFIED != 0 -> agg.lastModified.toString()
         config.directorySorting and SORT_BY_DATE_TAKEN != 0 -> agg.dateTaken.toString()
