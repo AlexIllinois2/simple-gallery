@@ -32,21 +32,17 @@
 ### 其他调整
 
 - 依赖 `net.zetetic:android-database-sqlcipher:4.5.4`，并为其添加 ProGuard keep 规则。
-- `simple-commons` 更新至 `ea86877113`。
-- `settings.gradle.kts` 增加本地 Maven 镜像（`file:///C:/Users/45574/.gradle/local-m2`），用于承载已无法从原始仓库解析的旧工件（jcenter 已下线、Google VR SDK 已从 Google Maven 移除、部分 JitPack 构建失败）——在其他机器构建时需按注释调整该路径。
+- 默认列数调整：主页文件夹 3 列、相册媒体 4 列。
+- "在主屏幕界面的最后一项显示回收站"默认开启；底栏默认勾选"移动"与"属性"。
 
 ## 构建
 
 ```bash
-# FOSS 版本
-./gradlew assembleFossRelease
-
-# 完整版（含 PhotoEditor SDK，需 imgly 授权配置，见 gradle/imglysdk.gradle）
-./gradlew assembleProprietaryRelease
+./build.sh          # 或 ./gradlew assembleRelease
 ```
 
-- 签名配置读取根目录 `keystore.properties`（模板见 `keystore.properties_sample`）。
-- 编译需 JDK 17，Gradle 8.2.1 / AGP 7.4.0，compileSdk 34。
+- 未配置 `keystore.properties` 时 release 使用 debug 签名，产物为 `app/build/outputs/apk/release/app-release.apk`；配置后自动使用正式签名。
+- 编译需 JDK 17，Gradle 9.9.3 / AGP 9.5.0（内置 Kotlin 2.2.10），compileSdk 36。
 
 ## 原版简介
 

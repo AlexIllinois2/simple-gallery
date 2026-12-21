@@ -22,10 +22,10 @@ jobs:
           java-version: 17
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
-      - name: Build Unsigned Release Apk
+      - name: Build Release Apk
         run: |
           chmod +x gradlew
-          ./gradlew assembleFossRelease --stacktrace
+          ./gradlew assembleRelease --stacktrace
       - name: Organize the Files
         run: |
           mkdir -p apk
